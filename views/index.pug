@@ -1,0 +1,139 @@
+doctype html
+html(lang="ja")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title 日常ログ
+    style.
+      * { box-sizing: border-box; }
+      body {
+        font-family: sans-serif;
+        max-width: 680px;
+        margin: 28px auto;
+        padding: 0 14px 40px;
+        background: #f7f7f5;
+        color: #222;
+        line-height: 1.6;
+      }
+      h1 {
+        font-size: 1.5rem;
+        margin: 0 0 16px;
+      }
+      .box {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 14px;
+        margin-bottom: 16px;
+      }
+      .row-form {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      input[type="date"],
+      input[type="text"] {
+        padding: 6px 8px;
+        border: 1px solid #bbb;
+        border-radius: 4px;
+        background: #fff;
+      }
+      textarea {
+        width: 100%;
+        height: 80px;
+        padding: 8px;
+        border: 1px solid #bbb;
+        border-radius: 4px;
+        resize: vertical;
+        font-family: inherit;
+      }
+      button {
+        padding: 6px 12px;
+        border: 1px solid #555;
+        border-radius: 4px;
+        background: #eee;
+        color: #222;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #e2e2e2;
+      }
+      .search-form {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .item {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .meta {
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 6px;
+      }
+      .tag {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 1px 7px;
+        background: #efefef;
+        border-radius: 10px;
+        color: #444;
+      }
+      .body {
+        margin: 0 0 8px;
+        white-space: pre-wrap;
+      }
+      .del-btn {
+        font-size: 12px;
+        padding: 3px 8px;
+        color: #700;
+        border-color: #c99;
+        background: #fff8f8;
+      }
+      .del-btn:hover {
+        background: #fee;
+      }
+      .err {
+        color: #a00;
+        background: #fff0f0;
+        border: 1px solid #e5b3b3;
+        padding: 8px 10px;
+        border-radius: 4px;
+        margin-bottom: 12px;
+      }
+  body
+    h1 DAILY LOG
+
+    if error
+      p.err= error
+
+    .box
+      form(action="/add" method="post")
+        .row-form
+          input(type="date" name="date" value=new Date().toISOString().slice(0, 10))
+          input(type="text" name="tag" placeholder="タグ")
+        textarea(name="body" placeholder="今日の記録")
+        div(style="margin-top: 8px;")
+          button(type="submit") 追加
+
+    form.search-form(action="/" method="get")
+      input(type="text" name="q" value=q placeholder="検索")
+      button(type="submit") 検索
+      if q
+        a(href="/") 解除
+
+    each item in logs
+      .item
+        .meta
+          span= item.date
+          if item.tag
+            span.tag= '#' + item.tag
+        p.body= item.body
+        form(action="/delete/" + item.id method="post")
+          button.del-btn(type="submit") 削除
